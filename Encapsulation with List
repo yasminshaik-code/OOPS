@@ -1,0 +1,29 @@
+#Encapsulation with List
+
+import java.util.*;
+class Student{
+private List<String> list;
+
+//setter the list
+public void setList(List<String> list){
+this.list=list;
+}
+
+//getter the list
+public List<String> getList(){
+return list;
+}
+}
+public class Main{
+public static void main(String[] args){
+
+Student s=new Student();
+
+List<String> list=new ArrayList<>();
+list.add("yasmin");
+list.add("shaik");
+
+s.setList(list);
+System.out.println(s.getNames());
+}
+}
