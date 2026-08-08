@@ -1,0 +1,31 @@
+#Defensive Copying
+"""Defensive Copying in Java means making a copy of an object before giving it to another class/object,
+so that the original object's internal data cannot be changed from outside."""
+
+import java.util.*;
+class Student{
+private List<String> list;
+
+//setter
+public void setList(List<String> list){
+this.list=new ArrayList<>(list);           //for normal code it is this.list=list;
+}
+
+//getter
+public List<String> getList(){
+return new ArrayList<>(list);              //for normal it is return list
+}
+}
+
+public class Main{
+public static void main(String[] args){
+Student s=new Student();
+List<String> list=new ArrayList<>();
+list.add("yasmin");
+list.add("shaik");
+s.setList(list);
+System.out.println(s.getList());
+list.add("ashu");
+System.out.println(s.getList());
+}
+}
